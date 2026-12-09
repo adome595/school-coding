@@ -264,6 +264,18 @@ document.getElementById("search").addEventListener("click", async () => {
     return;
   }
 
+  // Check whether the date is more than 400 days in the future
+  const maxDate = new Date();
+  maxDate.setDate(maxDate.getDate() + 400);
+
+  const maxDateString =
+    `${maxDate.getFullYear()}-${String(maxDate.getMonth() + 1).padStart(2, "0")}-${String(maxDate.getDate()).padStart(2, "0")}`;
+
+  if (date > maxDateString) {
+    out.textContent = STRINGS.invalidDate;
+    return;
+  }
+
   out.textContent = STRINGS.searching;
   try {
     const result = await findFlights(city, date, originOverride);
