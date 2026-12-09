@@ -197,27 +197,6 @@ function renderResults({ origin, dest, itineraries }, out) {
   }
 }
 
-async function showCityInfo(city) {
-  const box = document.getElementById("cityinfo");
-  if (!box) return;
-  box.textContent = "";
-  try {
-    const res = await fetch(`/city-info?city=${encodeURIComponent(city)}`);
-    const { results = [] } = await res.json();
-    for (const r of results) {
-      if (!/^https?:\/\//.test(r.url)) continue;
-      const p = document.createElement("p");
-      const a = document.createElement("a");
-      a.href = r.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = r.title;
-      p.append(a, document.createElement("br"), r.snippet);
-      box.appendChild(p);
-    }
-  } catch {
-  }
-}
 document.getElementById("search").addEventListener("click", async () => {
   const city = document.getElementById("city").value.trim();
   const date = document.getElementById("date").value;
@@ -286,7 +265,6 @@ document.getElementById("search").addEventListener("click", async () => {
   try {
     const result = await findFlights(city, date, originOverride);
     renderResults(result, out);
-    showCityInfo(result.destCity);
   } catch (err) {
     out.textContent = err.message;
   }
