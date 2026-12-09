@@ -223,6 +223,47 @@ document.getElementById("search").addEventListener("click", async () => {
     out.textContent = STRINGS.enterBoth;
     return;
   }
+
+  // Check date format and calendar validity
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+
+  if (!match) {
+    out.textContent = STRINGS.invalidDate;
+    return;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+
+  const leapYear =
+    year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+
+  const daysInMonth = [
+    31, leapYear ? 29 : 28, 31, 30, 31, 30,
+    31, 31, 30, 31, 30, 31
+  ];
+
+  if (
+    month < 1 ||
+    month > 12 ||
+    day < 1 ||
+    day > daysInMonth[month - 1]
+  ) {
+    out.textContent = STRINGS.invalidDate;
+    return;
+  }
+
+  // Check whether the date is in the past
+  const now = new Date();
+  const today =
+    `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+  if (date < today) {
+    out.textContent = STRINGS.earlyDate;
+    return;
+  }
+
   out.textContent = STRINGS.searching;
   try {
     const result = await findFlights(city, date, originOverride);
