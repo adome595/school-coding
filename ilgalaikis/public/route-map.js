@@ -46,56 +46,119 @@ function greatCirclePoints(start, end, steps = 80) {
   return points;
 }
 
+function showMapMessage(container, message) {
+  let notice = container.querySelector(".route-map-message");
+
+  if (!notice) {
+    notice = document.createElement("div");
+    notice.className = "route-map-message";
+    notice.setAttribute("role", "status");
+    container.appendChild(notice);
+  }
+
+  notice.textContent = message;
+  notice.hidden = false;
+}
+
 export function renderAirportRoute(originCode, destinationCode, container) {
   const origin = AIRPORTS.find(a => a[0] === originCode);
   const destination = AIRPORTS.find(a => a[0] === destinationCode);
 
   if (!origin || !destination) {
-    container.textContent = "Airport coordinates unavailable.";
+    showMapMessage(container, "Airport coordinates unavailable.");
     return;
   }
 
-  if (typeof L === "undefined") {
-    container.textContent = "The map could not be loaded. Please check your internet connection.";
+  const leaflet = globalThis.L;
+
+  if (!leaflet) {
+    showMapMessage(
+      container,
+      "The map library did not load. Check your internet connection and reload the page."
+    );
     return;
   }
 
-  const map = L.map(container, {
-    scrollWheelZoom: false
-  });
+  let map;
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(map);
+  try {
+    // Wait until the results panel has been added and the map has a real size.
+    requestAnimationFrame(() => {
+      try {
+        map = leaflet.map(container, {
+          scrollWheelZoom: false
+        });
 
-  const route = L.polyline(
-    greatCirclePoints(
-      [origin[2], origin[3]],
-      [destination[2], destination[3]]
-    ),
-    {
-      color: "#0047AB",
-      weight: 4,
-      opacity: 0.9
-    }
-  ).addTo(map);
+        const tileLayer = leaflet.tileLayer(
+          "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+          {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          }
+        ).addTo(map);
 
-  [origin, destination].forEach(airport => {
-    L.circleMarker([airport[2], airport[3]], {
-      radius: 8,
-      color: "#0047AB",
-      weight: 2,
-      fillColor: "#D7FF00",
-      fillOpacity: 1
-    })
-      .bindTooltip(`${airport[0]} · ${airport[1]}`)
-      .addTo(map);
-  });
+        let tileErrors = 0;
+        tileLayer.on("tileerror", () => {
+          tileErrors += 1;
+          if (tileErrors >= 2) {
+            showMapMessage(
+              container,
+              "The route is shown, but map tiles could not load. Check your connection or content blocker."
+            );
+          }
+        });
 
-  map.fitBounds(route.getBounds(), {
-    padding: [35, 35]
-  });
+        tileLayer.on("load", () => {
+          if (tileErrors === 0) {
+            const notice = container.querySelector(".route-map-message");
+            if (notice) notice.hidden = true;
+          }
+        });
 
-  requestAnimationFrame(() => map.invalidateSize());
+        const route = leaflet.polyline(
+          greatCirclePoints(
+            [origin[2], origin[3]],
+            [destination[2], destination[3]]
+          ),
+          {
+            color: "#0047AB",
+            weight: 4,
+            opacity: 0.9
+          }
+        ).addTo(map);
+
+        [origin, destination].forEach(airport => {
+          leaflet.circleMarker([airport[2], airport[3]], {
+            radius: 8,
+            color: "#0047AB",
+            weight: 2,
+            fillColor: "#D7FF00",
+            fillOpacity: 1
+          })
+            .bindTooltip(`${airport[0]} · ${airport[1]}`)
+            .addTo(map);
+        });
+
+        map.fitBounds(route.getBounds(), {
+          padding: [35, 35]
+        });
+
+        // Leaflet needs a size refresh after the results panel is rendered.
+        requestAnimationFrame(() => map.invalidateSize());
+      } catch (error) {
+        if (map) map.remove();
+        showMapMessage(
+          container,
+          "The map could not be initialized. Please reload the page or check your connection."
+        );
+        console.error("Airport route map initialization failed:", error);
+      }
+    });
+  } catch (error) {
+    showMapMessage(
+      container,
+      "The map could not be initialized. Please reload the page or check your connection."
+    );
+    console.error("Airport route map setup failed:", error);
+  }
 }
