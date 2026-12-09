@@ -59,15 +59,13 @@ h1 {
     filter: brightness(0.92);
 }
 
-#results,
-#cityinfo {
+#results {
     max-width: 700px;
     margin: 24px auto;
     padding: 0 12px;
 }
 
-#results .route,
-#cityinfo h2 {
+#results .route {
     text-align: center;
     color: var(--snow);
 }
@@ -114,30 +112,6 @@ h1 {
 
 .offer .carrier {
     text-align: right;
-}
-
-#cityinfo .item {
-    padding: 14px;
-    margin: 10px 0;
-    border-left: 5px solid var(--lime);
-    border-radius: 12px;
-    background: var(--snow);
-    color: var(--cobalt);
-}
-
-#cityinfo a {
-    color: var(--cobalt);
-    font-weight: bold;
-}
-
-#cityinfo .site {
-    display: block;
-    font-size: small;
-    color: var(--cobalt);
-}
-
-#cityinfo p {
-    margin: 4px 0 0;
 }
 
 @media (max-width: 560px) {
