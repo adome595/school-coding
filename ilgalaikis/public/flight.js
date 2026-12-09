@@ -1,4 +1,4 @@
-const MARKET = "LT";
+const MARKET = "DE";
 import { CITY_STEMS, AIRPORTS } from "./arptinfo.js"
 const STRINGS = {
   enterBoth: "Įveskite miestą ir datą.",
