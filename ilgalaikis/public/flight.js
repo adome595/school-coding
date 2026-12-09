@@ -5,7 +5,7 @@ const STRINGS = {
   searching: "Ieškoma...",
   locationFailed: "Nepavyko nustatyti jūsų vietos. Įveskite išvykimo miestą laukelyje „Iš“.",
   airportNotFound: (city) => `Oro uostas nerastas: „${city}“`,
-  requestFailed: (status) => `Užklausa nepavyko (${status})`,
+  requestFailed: (status) => `Užklausa nepavyko`,
   earlyDate: "Data įvesta į praeitį.",
   invalidDate: "Netinkamai įvesta data.",
   noFlights:
