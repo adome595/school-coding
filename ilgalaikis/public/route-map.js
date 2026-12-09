@@ -1,5 +1,24 @@
 import { AIRPORTS } from "./arptinfo.js";
 
+// City-wide IATA codes are not individual airports. For map display only,
+// use the main airport for each city when an exact airport code is unavailable.
+const CITY_AIRPORT_FALLBACKS = {
+  LON: "LHR", // London Heathrow
+  PAR: "CDG", // Paris Charles de Gaulle
+  ROM: "FCO", // Rome Fiumicino
+  MIL: "MXP"  // Milan Malpensa
+};
+
+function getMapAirport(code) {
+  const exactAirport = AIRPORTS.find(airport => airport[0] === code);
+  if (exactAirport) return exactAirport;
+
+  const fallbackCode = CITY_AIRPORT_FALLBACKS[code];
+  return fallbackCode
+    ? AIRPORTS.find(airport => airport[0] === fallbackCode)
+    : null;
+}
+
 function greatCirclePoints(start, end, steps = 80) {
   const rad = Math.PI / 180;
   const toVector = ([lat, lon]) => {
@@ -61,8 +80,8 @@ function showMapMessage(container, message) {
 }
 
 export function renderAirportRoute(originCode, destinationCode, container) {
-  const origin = AIRPORTS.find(a => a[0] === originCode);
-  const destination = AIRPORTS.find(a => a[0] === destinationCode);
+  const origin = getMapAirport(originCode);
+  const destination = getMapAirport(destinationCode);
 
   if (!origin || !destination) {
     showMapMessage(container, "Airport coordinates unavailable.");
