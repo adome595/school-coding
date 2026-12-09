@@ -1,5 +1,6 @@
 const MARKET = "DE";
 import { CITY_STEMS, AIRPORTS } from "./arptinfo.js"
+import { renderAirportRoute } from "./route-map.js"
 const STRINGS = {
   enterBoth: "Įveskite miestą ir datą.",
   searching: "Ieškoma...",
@@ -158,6 +159,11 @@ function renderResults({ origin, dest, itineraries }, out) {
     `${origin.name} (${origin.code}) → ${dest.name} (${dest.code})` +
     (origin.km !== undefined ? ` · ${STRINGS.kmAway(origin.km)}` : "");
   out.appendChild(header);
+
+  const mapElement = document.createElement("div");
+  mapElement.id = "route-map";
+  out.appendChild(mapElement);
+  renderAirportRoute(origin.code, dest.code, mapElement);
 
   const usable = itineraries
     .filter((it) => it.price && it.price.amount > 0 && it.outbound?.segments?.length)
