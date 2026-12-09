@@ -1,0 +1,15 @@
+#route-map {
+  width: 100%;
+  height: 340px;
+  margin: 20px auto;
+  border: 2px solid #D7FF00;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFAFA;
+}
+
+@media (max-width: 560px) {
+  #route-map {
+    height: 280px;
+  }
+}
