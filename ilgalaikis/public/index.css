@@ -1,39 +1,62 @@
+:root {
+    --cobalt: #0047AB;
+    --snow: #FFFAFA;
+    --lime: #D7FF00;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: var(--cobalt);
+    font-family: Arial, sans-serif;
+    color: var(--snow);
+}
+
 h1 {
-    color: rgb(0, 0, 0);
+    color: var(--snow);
     text-align: center;
 }
 
-div.topbox {
-    background-color: cadetblue;
+.topbox {
+    background: var(--cobalt);
     padding: 20px;
-    border: 5px solid black;
+    border: 2px solid var(--lime);
     border-radius: 20px;
 }
 
 .input {
-    margin-top: 100px;
+    margin: 60px auto 0;
+    max-width: 400px;
 }
 
 .input input,
 .input button {
     display: block;
-    width: 250px;
-    height: 35px;
+    width: 85%;
+    height: 42px;
     margin: 15px auto 0;
-    border: 5px solid black;
-    border-radius: 20px;
+    border: 2px solid var(--snow);
+    border-radius: 12px;
     text-align: center;
-    font-size: large;
-    box-sizing: content-box;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.input input {
+    background: var(--snow);
+    color: var(--cobalt);
 }
 
 .input button {
-    background: white;
+    background: var(--lime);
+    color: var(--cobalt);
+    border: none;
+    font-weight: bold;
     cursor: pointer;
 }
 
 .input button:hover {
-    background: aquamarine;
+    filter: brightness(0.92);
 }
 
 #results,
@@ -43,17 +66,15 @@ div.topbox {
     padding: 0 12px;
 }
 
-#results .route {
-    margin: 0 0 4px;
-    font-size: large;
-    font-weight: bold;
+#results .route,
+#cityinfo h2 {
     text-align: center;
+    color: var(--snow);
 }
 
 #results .note {
-    margin: 0 0 12px;
     text-align: center;
-    color: #555;
+    color: var(--snow);
 }
 
 .offer {
@@ -61,11 +82,12 @@ div.topbox {
     grid-template-columns: 110px 1fr auto;
     gap: 16px;
     align-items: center;
-    padding: 10px 14px;
-    margin: 8px 0;
-    border: 2px solid black;
+    padding: 14px;
+    margin: 10px 0;
+    border-left: 5px solid var(--lime);
     border-radius: 12px;
-    background: white;
+    background: var(--snow);
+    color: var(--cobalt);
 }
 
 .offer .price {
@@ -73,50 +95,45 @@ div.topbox {
     font-weight: bold;
 }
 
-.offer .flag {
+.offer .flag,
+.offer .meta,
+.offer .carrier {
+    color: var(--cobalt);
+}
+
+.offer .flag,
+.offer .meta {
     display: block;
     font-size: small;
     font-weight: normal;
-    color: #555;
 }
 
 .offer .times {
     font-weight: bold;
 }
 
-.offer .meta {
-    display: block;
-    font-size: small;
-    font-weight: normal;
-    color: #555;
-}
-
 .offer .carrier {
     text-align: right;
-    color: #555;
-}
-
-#cityinfo h2 {
-    text-align: center;
 }
 
 #cityinfo .item {
-    padding: 10px 14px;
-    margin: 8px 0;
-    border: 2px solid black;
+    padding: 14px;
+    margin: 10px 0;
+    border-left: 5px solid var(--lime);
     border-radius: 12px;
-    background: aquamarine;
+    background: var(--snow);
+    color: var(--cobalt);
 }
 
 #cityinfo a {
-    color: black;
+    color: var(--cobalt);
     font-weight: bold;
 }
 
 #cityinfo .site {
     display: block;
     font-size: small;
-    color: #333;
+    color: var(--cobalt);
 }
 
 #cityinfo p {
@@ -124,6 +141,10 @@ div.topbox {
 }
 
 @media (max-width: 560px) {
+    body {
+        padding: 12px;
+    }
+
     .offer {
         grid-template-columns: 1fr auto;
     }
